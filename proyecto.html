@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyectos - Captación de Agua Zinacantepec</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="animaciones.css">
+    <style>
+        .project-hero {
+            background: linear-gradient(rgba(76, 61, 25, 0.85), rgba(53, 64, 36, 0.85)), url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=1473&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 150px 0 100px;
+            color: var(--white);
+            text-align: center;
+            margin-top: 70px;
+        }
+        
+        .info-section {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .info-section:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .info-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+        
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .info-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-card h3 i {
+            margin-right: 15px;
+            color: var(--secondary-color);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .highlight-box h3 {
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 20px 0;
+            display: block;
+        }
+        
+        .project-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .project-list li {
+            padding: 15px;
+            background-color: rgba(136, 144, 99, 0.1);
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .authorities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .authority-card {
+            background-color: var(--light-color);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .authority-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .data-table th, .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .data-table th {
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+        
+        .data-table tr:nth-child(even) {
+            background-color: rgba(136, 144, 99, 0.1);
+        }
+        
+        .source-info {
+            font-style: italic;
+            color: var(--text-light);
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .reliability {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .reliability.high {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: #27ae60;
+        }
+        
+        .reliability.medium {
+            background-color: rgba(241, 196, 15, 0.2);
+            color: #f39c12;
+        }
+        
+        .reliability.low {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="mainHeader">
+        <div class="container">
+            <div class="logo">
+                <img src="logo1.jpg" alt="Captación Agua Zinacantepec">
+                <h1>Captación de Agua</h1>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="overlay" id="overlay"></div>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="proyecto.html" class="active">Proyectos</a></li>
+                    <li><a href="calculadora.html">Calculadora</a></li>
+                    <li><a href="index.html#soluciones">Soluciones</a></li>
+                    <li><a href="index.html#faq">Preguntas Frecuentes</a></li>
+                    <li><a href="index.html#tips">Tips</a></li>
+                    <li><a href="index.html#proveedores">Proveedores</a></li>
+                    <li><a href="index.html#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="project-hero">
+        <div class="container">
+            <h2 class="animate-on-scroll">Proyectos de Captación de Agua</h2>
+            <p class="animate-on-scroll">Conoce los proyectos implementados y la situación hídrica en Zinacantepec</p>
+        </div>
+    </section>
+
+    <section class="info-section">
+        <div class="container">
+            <h2 class="animate-on-scroll">Precipitación Anual en Zinacantepec</h2>
+            <div class="info-grid">
+                <div class="info-card animate-on-scroll">
+                    <h3><i class="fas fa-cloud-rain"></i> Datos de Precipitación</h3>
+                    <p>La precipitación anual en Zinacantepec presenta variaciones significativas según la fuente consultada:</p>
+                    <ul>
+                        <li><strong>Diagnóstico del Instituto Estatal de Energía y Cambio Climático:</strong> 165 mm anuales (cifra atípicamente baja)</li>
+                        <li><strong>Estación meteorológica de Toluca:</strong> 785.5 mm anuales</li>
+                        <li><strong>INEGI (altiplano sur del Valle de Toluca):</strong> 800 - 1,000 mm anuales</li>
+                    </ul>
+                    <p>Zinacantepec se encuentra en una zona de clima templado subhúmedo con lluvias en verano, siendo junio, julio y agosto los meses con mayor precipitación.</p>
+                </div>
+                
+                <div class="info-card animate-on-scroll">
+                    <h3><i class="fas fa-mountain"></i> Factores Geográficos</h3>
+                    <p>La ubicación geográfica de Zinacantepec influye directamente en su régimen de lluvias:</p>
+                    <ul>
+                        <li>Altitud entre 2,600 y 3,200 metros sobre el nivel del mar</li>
+                        <li>Cercanía con el Nevado de Toluca (Xinantécatl)</li>
+                        <li>Efecto orográfico que favorece la condensación de humedad</li>
+                        <li>Mayor precipitación en laderas y zonas forestales</li>
+                    </ul>
+                    <p>Estas condiciones son esenciales para el abastecimiento de acuíferos locales y el desarrollo agrícola.</p>
+                </div>
+            </div>
+            
+            <div class="highlight-box animate-on-scroll">
+                <h3>Impacto del Cambio Climático</h3>
+                <p>En años recientes se han observado eventos climáticos extremos como lluvias torrenciales concentradas en cortos periodos, lo que genera inundaciones locales y escurrimientos intensos, especialmente en áreas con deforestación o urbanización descontrolada.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-section">
+        <div class="container">
+            <h2 class="animate-on-scroll">Situación Hídrica en Zinacantepec</h2>
+            <div class="info-grid">
+                <div class="info-card animate-on-scroll">
+                    <h3><i class="fas fa-tint"></i> Colonias con Escasez de Agua</h3>
+                    <p>Las principales colonias que reportan problemas de escasez de agua en Zinacantepec son:</p>
+                    <ul class="project-list">
+                        <li>San Cristóbal Tecolitl</li>
+                        <li>San Matías Transfiguración</li>
+                        <li>Barrio El Calvario</li>
+                        <li>Barrio de San Miguel</li>
+                        <li>Cabecera Municipal</li>
+                    </ul>
+                    <p class="source-info">Fuente: Reportes municipales</p>
+                </div>
+                
+                <div class="info-card animate-on-scroll">
+                    <h3><i class="fas fa-users"></i> Población y Demografía</h3>
+                    <p>Según datos del INEGI 2020:</p>
+                    <table class="data-table">
+                        <tr>
+                            <th>Indicador</th>
+                            <th>Valor</th>
+                        </tr>
+                        <tr>
+                            <td>Población total</td>
+                            <td>203,872 habitantes</td>
+                        </tr>
+                        <tr>
+                            <td>Mujeres</td>
+                            <td>104,366 (51.2%)</td>
+                        </tr>
+                        <tr>
+                            <td>Hombres</td>
+                            <td>99,506 (48.8%)</td>
+                        </tr>
+                        <tr>
+                            <td>Crecimiento 2010-2020</td>
+                            <td>21.5%</td>
+                        </tr>
+                        <tr>
+                            <td>Población 0-17 años</td>
+                            <td>32.2%</td>
+                        </tr>
+                        <tr>
+                            <td>Población 18-59 años</td>
+                            <td>59.2%</td>
+                        </tr>
+                        <tr>
+                            <td>Población 60+ años</td>
+                            <td>8.5%</td>
+                        </tr>
+                    </table>
+                    <p class="source-info">Fuente: INEGI 2020 <span class="reliability high">Alta confiabilidad</span></p>
+                </div>
+            </div>
+            
+            <div class="info-card animate-on-scroll">
+                <h3><i class="fas fa-home"></i> Características de la Población</h3>
+                <div class="info-grid">
+                    <div>
+                        <h4>Origen del nombre</h4>
+                        <p>Zinacantepec proviene del náhuatl: Tzanacan ("murciélago") + tépetl ("cerro"), es decir, "en el cerro de los murciélagos".</p>
+                    </div>
+                    <div>
+                        <h4>Población indígena</h4>
+                        <p>Aproximadamente 786 personas hablan lenguas indígenas (principalmente otomí), concentradas en localidades como Santa María del Monte, San Antonio Acahualco y San Cristóbal Tecolit.</p>
+                    </div>
+                    <div>
+                        <h4>Religión</h4>
+                        <p>90.6% católica, 4.4% protestante/evangélica.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-section">
+        <div class="container">
+            <h2 class="animate-on-scroll">Autoridades Locales del Agua</h2>
+            <div class="info-card animate-on-scroll">
+                <h3><i class="fas fa-building"></i> OPDAPAS Zinacantepec</h3>
+                <p><strong>Organismo Público Descentralizado para la Prestación de los Servicios de Agua Potable, Alcantarillado y Saneamiento del Municipio de Zinacantepec</strong></p>
+                
+                <div class="authorities-grid">
+                    <div class="authority-card">
+                        <h4>Ubicación</h4>
+                        <p>Independencia 320, Barrio del Calvarío, San Miguel Zinacantepec, C.P. 51354, Estado de México</p>
+                    </div>
+                    <div class="authority-card">
+                        <h4>Contacto</h4>
+                        <p>Teléfono: 722 218 3290</p>
+                    </div>
+                    <div class="authority-card">
+                        <h4>Director General</h4>
+                        <p>Manuel Vilchis Viveros</p>
+                    </div>
+                </div>
+                
+                <h4>Funciones principales:</h4>
+                <ul>
+                    <li>Administrar, conservar, operar y mantener la infraestructura hidráulica</li>
+                    <li>Planear y programar servicios de agua potable y tratamiento de aguas residuales</li>
+                    <li>Construir infraestructura hidráulica</li>
+                    <li>Elaborar trámites y servicios para usuarios</li>
+                </ul>
+                
+                <h4>Retos actuales:</h4>
+                <ul>
+                    <li>Adeudo de más de 54 millones de pesos</li>
+                    <li>Pagos pendientes a CFE, Conagua y CAEM</li>
+                    <li>Labores preventivas para evitar inundaciones</li>
+                    <li>Concientización sobre uso racional del agua</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-section">
+        <div class="container">
+            <h2 class="animate-on-scroll">Proyectos Existentes de Captación</h2>
+            <div class="info-card animate-on-scroll">
+                <h3><i class="fas fa-project-diagram"></i> Proyectos Implementados</h3>
+                <p>En Zinacantepec se han implementado varios proyectos de captación de agua pluvial:</p>
+                
+                <ul class="project-list">
+                    <li>
+                        <strong>Primaria Ildelfonso Velázquez</strong> - Sistema de captación de agua pluvial
+                    </li>
+                    <li>
+                        <strong>Telesecundaria Lázaro Cárdenas del Río</strong> - Sistema de captación de agua pluvial
+                    </li>
+                    <li>
+                        <strong>Casa de Cultura Matilde Zúñiga</strong> - Sistema de captación y purificación de agua pluvial
+                        <br><small>Inaugurado en octubre de 2025 como parte del programa "Colectivos de Agua de Lluvia"</small>
+                    </li>
+                </ul>
+                
+                <div class="highlight-box">
+                    <h3>Programa "Colectivos de Agua de Lluvia"</h3>
+                    <p>Colaboración entre:</p>
+                    <ul>
+                        <li>Secretaría del Agua del Estado de México</li>
+                        <li>Comisión del Agua del Estado de México (CAEM)</li>
+                        <li>Organización Neta Cero</li>
+                        <li>Fundación Coca Cola México</li>
+                    </ul>
+                    <p><strong>Meta:</strong> Instalar 10 sistemas similares en espacios públicos de Zinacantepec, Toluca, Lerma, Metepec y Calimaya.</p>
+                    <p><strong>Beneficiarios directos:</strong> Más de 400 personas en la Casa de Cultura Matilde Zúñiga.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-section">
+        <div class="container">
+            <h2 class="animate-on-scroll">Contexto Local para Captación</h2>
+            <div class="info-grid">
+                <div class="info-card animate-on-scroll">
+                    <h3><i class="fas fa-hard-hat"></i> Materiales de Techos Comunes</h3>
+                    <p>En Zinacantepec los materiales de techos más comunes son:</p>
+                    <ul>
+                        <li>Laminado de fibrocemento</li>
+                        <li>Láminas de metal</li>
+                        <li>Láminas de policarbonato</li>
+                        <li>Casetones de poliestireno (unicel) para losas</li>
+                    </ul>
+                    <p class="source-info">Fuente: Habitantes de la zona y albañiles de construcción <span class="reliability high">Alta confiabilidad</span></p>
+                </div>
+                
+                <div class="info-card animate-on-scroll">
+                    <h3><i class="fas fa-money-bill-wave"></i> Precio del Agua Municipal</h3>
+                    <p>El costo aproximado del servicio de agua municipal es:</p>
+                    <div class="stat-number">$300 MXN</div>
+                    <p>por año por familia</p>
+                    <p class="source-info">Fuente: Presidente de comité de agua <span class="reliability high">Alta confiabilidad</span></p>
+                </div>
+                
+                <div class="info-card animate-on-scroll">
+                    <h3><i class="fas fa-shower"></i> Consumo Promedio de Agua</h3>
+                    <p>Estimaciones basadas en datos de Conagua:</p>
+                    <ul>
+                        <li>Consumo por habitante en el municipio: 120 litros/día</li>
+                        <li>Promedio nacional de uso urbano: 250 litros/día</li>
+                    </ul>
+                    <p>El consumo familiar depende del número de integrantes del hogar.</p>
+                    <p class="source-info">Fuente: Conagua <span class="reliability high">Alta confiabilidad</span></p>
+                </div>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-card animate-on-scroll">
+                    <h3><i class="fas fa-calendar-alt"></i> Estacionalidad de Lluvias</h3>
+                    <p>La temporada de lluvias en Zinacantepec:</p>
+                    <div class="highlight-box" style="background: linear-gradient(135deg, #3498db, #2980b9); margin: 20px 0;">
+                        <h3>Junio a Noviembre</h3>
+                        <p>Periodo principal de precipitaciones</p>
+                    </div>
+                    <p>Los meses con mayor intensidad de lluvia son junio, julio y agosto.</p>
+                </div>
+                
+                <div class="info-card animate-on-scroll">
+                    <h3><i class="fas fa-gavel"></i> Normativas Locales</h3>
+                    <p>Marcos normativos que regulan el uso del agua y la construcción en Zinacantepec:</p>
+                    <ul>
+                        <li>Bando Municipal</li>
+                        <li>Reglamento Orgánico Municipal</li>
+                        <li>Reglamento de Áreas Específicas</li>
+                        <li>Plan de Desarrollo Urbano Municipal</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <img src="logo1.jpg" alt="Captación Agua Zinacantepec">
+                        <h3>Captación de Agua</h3>
+                    </div>
+                    <p>Captación de aguas pluviales una forma de sostenibilidad para un mejor aprovechamiento del agua. </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="proyecto.html">Proyectos</a></li>
+                        <li><a href="calculadora.html">Calculadora</a></li>
+                        <li><a href="index.html#soluciones">Soluciones</a></li>
+                        <li><a href="index.html#faq">Preguntas Frecuentes</a></li>
+                        <li><a href="index.html#tips">Tips</a></li>
+                        <li><a href="index.html#proveedores">Proveedores</a></li>
+                        <li><a href="index.html#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Recursos</h4>
+                    <ul>
+                        <li><a href="#">Blogpln.</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Escribenos.</h4>
+                    <p> Informate acerca de la captación de agua</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Tu correo electrónico">
+                        <button type="submit">Escribenos</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Captación de Agua Zinacantepec, PLN.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://www.whatsapp.com/?lang=es" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="animaciones.js"></script>
+    <script src="menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Captación de Agua - Zinacantepec</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="animaciones.css">
+</head>
+<body>
+
+    <header id="mainHeader">
+        <div class="container">
+            <div class="logo">
+                <img src="logo1.jpg" alt="Captación Agua Zinacantepec">
+                <h1>Captación de Agua</h1>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="overlay" id="overlay"></div>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="proyecto.html">Proyectos</a></li>
+                    <li><a href="calculadora.html">Calculadora</a></li>
+                    <li><a href="#soluciones">Soluciones</a></li>
+                    <li><a href="#faq">Preguntas Frecuentes</a></li>
+                    <li><a href="#tips">Tips</a></li>
+                    <li><a href="#proveedores">Proveedores</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2 class="animate-on-scroll">Sistemas de Captación de Agua Pluvial</h2>
+            <p class="animate-on-scroll">Soluciones sostenibles para el aprovechamiento del agua de lluvia en Zinacantepec</p>
+            <div class="hero-buttons animate-on-scroll">
+                <a href="calculadora.html" class="btn btn-primary">Calcular Ahorro</a>
+                <a href="proyecto.html" class="btn btn-secondary">Ver Proyectos</a>
+            </div>
+        </div>
+        <div class="water-drops">
+            <div class="water-drop"></div>
+            <div class="water-drop"></div>
+            <div class="water-drop"></div>
+            <div class="water-drop"></div>
+            <div class="water-drop"></div>
+        </div>
+    </section>
+
+    <section class="benefits">
+        <div class="container">
+            <h2 class="animate-on-scroll">Beneficios de la Captación de Agua</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card animate-on-scroll">
+                    <i class="fas fa-tint"></i>
+                    <h3>Ahorro Económico</h3>
+                    <p>Reduce hasta un 50% tu consumo de agua potable y el costo en tu recibo.</p>
+                </div>
+                <div class="benefit-card animate-on-scroll">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Sostenibilidad</h3>
+                    <p>Contribuye al cuidado del medio ambiente aprovechando un recurso natural.</p>
+                </div>
+                <div class="benefit-card animate-on-scroll">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Autonomía Hídrica</h3>
+                    <p>Cuenta con tu propia reserva de agua para épocas de escasez.</p>
+                </div>
+                <div class="benefit-card animate-on-scroll">
+                    <i class="fas fa-home"></i>
+                    <h3>Valor de Propiedad</h3>
+                    <p>Aumenta el valor de tu vivienda con sistemas ecológicos instalados.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="soluciones" class="info-section">
+        <div class="container">
+            <h2 class="animate-on-scroll">Soluciones y Problemas</h2>
+            <div class="info-grid">
+                <div class="info-card animate-on-scroll">
+                    <h3><i class="fas fa-lightbulb"></i> Soluciones de Captación</h3>
+                    <p>La captación de agua busca recolectar, almacenar y usar agua de lluvia o aguas grises para reducir la dependencia de fuentes externas.</p>
+                    <ul>
+                        <li><strong>Recolección simple desde canaletas:</strong> Ideal para riego, limpieza y usos no potables.</li>
+                        <li><strong>Sistemas con barriles:</strong> 1-2 barriles (200-1000 L) conectados a bajantes.</li>
+                        <li><strong>Tanques enterrados o cisternas:</strong> Sistemas con filtros sencillos de plástico/PEAD.</li>
+                        <li><strong>Aljibes y estanques de tierra:</strong> Con revestimiento adecuado.</li>
+                        <li><strong>Sistemas de infiltración:</strong> Para recarga de acuíferos.</li>
+                    </ul>
+                    <div class="tip-box">
+                        <h4>Consejos de instalación:</h4>
+                        <ul>
+                            <li>Añadir malla para hojas y tapón para limpieza</li>
+                            <li>Mantener limpias las superficies de captación</li>
+                            <li>Considerar la gravedad en el diseño del sistema</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="info-card animate-on-scroll">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Problemas Comunes</h3>
+                    <p>Al implementar sistemas de captación, es importante considerar estos aspectos:</p>
+                    <ul>
+                        <li><strong>Contaminación:</strong> Evitar captación de zonas con alto tráfico o contaminación.</li>
+                        <li><strong>Materiales inadecuados:</strong> Evitar techos con materiales tóxicos o pintura con plomo.</li>
+                        <li><strong>Mantenimiento:</strong> Sistemas sin mantenimiento pueden generar problemas de calidad de agua.</li>
+                        <li><strong>Capacidad insuficiente:</strong> Dimensionar correctamente según necesidades y precipitación.</li>
+                        <li><strong>Legislación local:</strong> Verificar normativas sobre captación de agua pluvial.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="faq-section">
+        <div class="container">
+            <h2 class="animate-on-scroll">Preguntas Frecuentes</h2>
+            <div class="faq-container">
+                <div class="faq-item animate-on-scroll">
+                    <h3 class="faq-question">¿Qué es la captación de agua de lluvia?</h3>
+                    <div class="faq-answer">
+                        <p>Es un sistema para recolectar y almacenar agua de lluvia para diversos usos domésticos, agrícolas o industriales.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate-on-scroll">
+                    <h3 class="faq-question">¿Cuánto cuesta instalar un sistema de captación?</h3>
+                    <div class="faq-answer">
+                        <p>Varía según el tamaño y complejidad, pero ofrecemos presupuestos personalizados.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate-on-scroll">
+                    <h3 class="faq-question">¿Es legal recolectar agua de lluvia?</h3>
+                    <div class="faq-answer">
+                        <p>En la mayoría de regiones sí, pero recomendamos consultar las normativas locales.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate-on-scroll">
+                    <h3 class="faq-question">¿Cuánta agua puedo recolectar?</h3>
+                    <div class="faq-answer">
+                        <p>Depende del tamaño del techo y la cantidad de lluvia en tu zona. Podemos ayudarte a estimarlo.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate-on-scroll">
+                    <h3 class="faq-question">¿El agua es potable?</h3>
+                    <div class="faq-answer">
+                        <p>Se puede hacer potable con filtros adecuados, aunque normalmente se usa para riego o limpieza.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate-on-scroll">
+                    <h3 class="faq-question">¿Qué mantenimiento requiere el sistema?</h3>
+                    <div class="faq-answer">
+                        <p>Limpieza de filtros, revisión de tuberías y desinfección del tanque cada cierto tiempo.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate-on-scroll">
+                    <h3 class="faq-question">¿Puedo usar este sistema en un departamento?</h3>
+                    <div class="faq-answer">
+                        <p>Es más común en casas o instalaciones con techos amplios, pero hay soluciones modulares.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate-on-scroll">
+                    <h3 class="faq-question">¿Ofrecen instalación y soporte técnico?</h3>
+                    <div class="faq-answer">
+                        <p>Sí, contamos con técnicos capacitados y soporte postventa.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tips" class="tips-section">
+        <div class="container">
+            <h2 class="animate-on-scroll">Tips sobre Captación</h2>
+            <div class="tips-grid">
+                <div class="tip-card animate-on-scroll">
+                    <div class="tip-icon">
+                        <i class="fas fa-cloud-rain"></i>
+                    </div>
+                    <h3>Evalúa la precipitación</h3>
+                    <p>Consulta datos del SMN (Servicio Meteorológico Nacional) o plataformas climáticas locales para conocer la precipitación anual en tu zona.</p>
+                </div>
+                
+                <div class="tip-card animate-on-scroll">
+                    <div class="tip-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Calcula el potencial</h3>
+                    <p>Usa la fórmula: Volumen (L) = Área del techo (m²) × Lluvia anual (mm) × 0.8 (eficiencia típica del 80%).</p>
+                </div>
+                
+                <div class="tip-card animate-on-scroll">
+                    <div class="tip-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Elige superficies limpias</h3>
+                    <p>Prefiere techos de lámina galvanizada, teja o concreto. Evita azoteas con materiales tóxicos o pintura con plomo.</p>
+                </div>
+                
+                <div class="tip-card animate-on-scroll">
+                    <div class="tip-icon">
+                        <i class="fas fa-ban"></i>
+                    </div>
+                    <h3>Evita zonas contaminadas</h3>
+                    <p>No captures agua de techos industriales o con excrementos de aves para evitar contaminación.</p>
+                </div>
+                
+                <div class="tip-card animate-on-scroll">
+                    <div class="tip-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>Aprovecha la gravedad</h3>
+                    <p>Diseña el sistema para que el agua fluya por pendiente hacia el tanque, sin necesidad de bombas.</p>
+                </div>
+                
+                <div class="tip-card animate-on-scroll">
+                    <div class="tip-icon">
+                        <i class="fas fa-filter"></i>
+                    </div>
+                    <h3>Incluye filtrado</h3>
+                    <p>Instala filtros para hojas y sedimentos antes del almacenamiento para mejorar la calidad del agua.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="proveedores" class="providers-section">
+        <div class="container">
+            <h2 class="animate-on-scroll">Proveedores</h2>
+            <div class="providers-grid">
+                <div class="provider-card animate-on-scroll">
+                    <h3>¡HayAgua! (CDMX)</h3>
+                    <div class="provider-info">
+                        <p><i class="fas fa-phone"></i> Teléfono: +52 56 6528 8183</p>
+                        <p><i class="fas fa-globe"></i> Sitio web: hayagua.com</p>
+                    </div>
+                </div>
+                
+                <div class="provider-card animate-on-scroll">
+                    <h3>Consultoría y Desarrollo Municipal S.A. de C.V. (Codemun)</h3>
+                    <div class="provider-info">
+                        <p><i class="fas fa-phone"></i> Teléfono: 55 4066 0978</p>
+                        <p><i class="fas fa-globe"></i> Sitio web: codemun.com.mx</p>
+                    </div>
+                </div>
+                
+                <div class="provider-card animate-on-scroll">
+                    <h3>Raincolecta</h3>
+                    <div class="provider-info">
+                        <p><i class="fas fa-phone"></i> Teléfono: 55 5965 9769</p>
+                        <p><i class="fas fa-globe"></i> Sitio web: raincolecta.com</p>
+                    </div>
+                </div>
+                
+                <div class="provider-card animate-on-scroll">
+                    <h3>ESLA – Sistemas de Captación de Agua de Lluvia</h3>
+                    <div class="provider-info">
+                        <p><i class="fas fa-globe"></i> Sitio web: esla.com.mx</p>
+                    </div>
+                </div>
+                
+                <div class="provider-card animate-on-scroll">
+                    <h3>Arquitectura, Proyecto y Construcciones Humo S.A. de C.V.</h3>
+                    <div class="provider-info">
+                        <p><i class="fas fa-phone"></i> Teléfono: 55 2773 1220</p>
+                        <p><i class="fas fa-globe"></i> Sitio web: Secretaría del Medio Ambiente</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="map-section">
+        <div class="container">
+            <h2 class="animate-on-scroll">Zona de Cobertura - Zinacantepec</h2>
+            
+            <div class="map-controls animate-on-scroll">
+                <input type="text" id="search-input" class="search-box" placeholder="Buscar dirección o ubicación...">
+                <button id="search-btn" class="map-btn">Buscar</button>
+                <button id="locate-btn" class="map-btn">Mi Ubicación</button>
+            </div>
+            
+            <div class="map-container">
+                <div id="mapa-interactivo" class="animate-on-scroll"></div>
+                
+                <div class="map-info animate-on-scroll">
+                    <h3>Proyectos por Zona</h3>
+                    <ul>
+                        <li><span class="zone-color" style="background-color: rgba(46, 204, 113, 0.7);"></span> Zona Norte: 15 proyectos</li>
+                        <li><span class="zone-color" style="background-color: rgba(241, 196, 15, 0.7);"></span> Zona Centro: 22 proyectos</li>
+                        <li><span class="zone-color" style="background-color: rgba(230, 126, 34, 0.7);"></span> Zona Sur: 8 proyectos</li>
+                    </ul>
+                    <p>Total: 45 proyectos implementados en Zinacantepec</p>
+                    
+                    <div class="legend">
+                        <h3>Leyenda de Cobertura</h3>
+                        <div class="legend-item">
+                            <div class="legend-color coverage-high"></div>
+                            <span>Cobertura Alta</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color coverage-medium"></div>
+                            <span>Cobertura Media</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color coverage-low"></div>
+                            <span>Cobertura Baja</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contacto">
+        <div class="container">
+            <h2 class="animate-on-scroll">Contáctanos</h2>
+            <div class="contact-content">
+                <div class="contact-info animate-on-scroll">
+                    <h3>Información de Contacto</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>Av. Principal #123, Zinacantepec, Estado de México</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <p>+52 722 123 4567</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>info@captacionaguazinacantepec.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <p>Lunes a Viernes: 9:00 - 18:00 hrs</p>
+                    </div>
+                </div>
+                <div class="contact-form animate-on-scroll">
+                    <h3>Solicita una Cotización</h3>
+                    <form id="formulario-contacto">
+                        <div class="form-group">
+                            <input type="text" id="nombre" name="nombre" placeholder="Nombre completo" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" placeholder="Correo electrónico" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="telefono" name="telefono" placeholder="Teléfono">
+                        </div>
+                        <div class="form-group">
+                            <textarea id="mensaje" name="mensaje" placeholder="Describe tu proyecto o consulta" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <img src="logo1.jpg" alt="Captación Agua Zinacantepec">
+                        <h3>Captación de Agua</h3>
+                    </div>
+                    <p>Captación de aguas pluviales una forma de sostenibilidad para un mejor aprovechamiento del agua. </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="proyecto.html">Proyectos</a></li>
+                        <li><a href="calculadora.html">Calculadora</a></li>
+                        <li><a href="#soluciones">Soluciones</a></li>
+                        <li><a href="#faq">Preguntas Frecuentes</a></li>
+                        <li><a href="#tips">Tips</a></li>
+                        <li><a href="#proveedores">Proveedores</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Recursos</h4>
+                    <ul>
+                        <li><a href="#">Blogpln.</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Escribenos.</h4>
+                    <p> Informate acerca de la captación de agua</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Tu correo electrónico">
+                        <button type="submit">Escribenos</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Captación de Agua Zinacantepec, PLN.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://www.whatsapp.com/?lang=es" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="mapa.js"></script>
+    <script src="animaciones.js"></script>
+    <script src="menu.js"></script>
+</body>
+</html>
